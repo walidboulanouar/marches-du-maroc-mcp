@@ -1,39 +1,10 @@
-# Install Marchés du Maroc (for AI agents)
+# Marchés du Maroc MCP
 
-Marchés du Maroc is a hosted, read only MCP server for Moroccan public procurement. There is nothing to clone, build or run, and no API key.
+## Install
 
-- URL: `https://marchesdumaroc.com/mcp`
-- Transport: Streamable HTTP
-- Authentication: none, no headers
+1. Sign in and [create your personal MCP key](https://marchesdumaroc.com/cle-mcp). Copy it when it appears.
+2. Set the server URL to `https://marchesdumaroc.com/mcp` in a client that supports HTTP request headers.
+3. Set the `Authorization` header to `Bearer YOUR_KEY`. Store the key privately. Rotating or revoking it disables the old key immediately.
 
-## Cline
+In Codex, set the environment variable `MARCHES_MCP_KEY` and use the [Codex configuration](clients/codex/config.toml). For Claude Code, set the same variable before running the [setup command](clients/claude-code.sh). Clients that only accept a URL need support for custom headers to connect.
 
-Add this to `cline_mcp_settings.json` (MCP Servers, Configure MCP Servers), then save:
-
-```json
-{
-  "mcpServers": {
-    "marches-du-maroc": {
-      "type": "streamableHttp",
-      "url": "https://marchesdumaroc.com/mcp",
-      "disabled": false,
-      "autoApprove": []
-    }
-  }
-}
-```
-
-Keep any servers already in the file; add `marches-du-maroc` next to them.
-
-## Check it works
-
-Call `platform_info` with no arguments. It returns the data counts and the refresh schedule. Then try: "Quels appels d'offres de nettoyage sont ouverts à Casablanca ?"
-
-## How to use it
-
-1. `search_tenders` with French keywords and optional `sector`, `region`, `city` filters; open tenders by default.
-2. `get_tender` and `tender_documents` with an id from the results.
-3. `search_buyers`, `get_buyer`, `search_companies`, `get_company`, `price_benchmark` for intelligence and pricing.
-4. Quote each record's official notice link. Only the official notice on marchespublics.gov.ma is legally binding.
-
-Full guide: https://marchesdumaroc.com/mcp

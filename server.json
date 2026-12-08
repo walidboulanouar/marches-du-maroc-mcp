@@ -28,7 +28,15 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://marchesdumaroc.com/mcp"
+      "url": "https://marchesdumaroc.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your personal API key from https://marchesdumaroc.com/cle-mcp",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }

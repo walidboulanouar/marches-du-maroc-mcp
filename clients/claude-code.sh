@@ -1,2 +1,1 @@
-# Claude Code: the MCP server only (the plugin also adds the skill, see the README)
-claude mcp add --transport http marches-du-maroc https://marchesdumaroc.com/mcp
+claude mcp add --transport http --header "Authorization: Bearer ${MARCHES_MCP_KEY:?Set your personal key first}" marches-du-maroc https://marchesdumaroc.com/mcp

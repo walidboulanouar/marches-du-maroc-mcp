@@ -4,15 +4,13 @@
 
 <p align="center">Moroccan public procurement for your AI: tenders, buyers, winners and prices.</p>
 
-<p align="center">
-<a href="https://cursor.com/install-mcp?name=marches-du-maroc&config=eyJ1cmwiOiJodHRwczovL21hcmNoZXNkdW1hcm9jLmNvbS9tY3AifQ%3D%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Marchés du Maroc to Cursor" height="32"></a> <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522marches-du-maroc%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmarchesdumaroc.com%252Fmcp%2522%257D"><img src="https://img.shields.io/badge/VS_Code-Install_Marchés_du_Maroc-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Install Marchés du Maroc in VS Code" height="32"></a> <a href="https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522marches-du-maroc%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmarchesdumaroc.com%252Fmcp%2522%257D"><img src="https://img.shields.io/badge/VS_Code_Insiders-Install_Marchés_du_Maroc-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Install Marchés du Maroc in VS Code Insiders" height="32"></a>
-</p>
+
 
 An MCP server for the Moroccan public procurement market. Ask your AI which calls for tenders (appels d'offres) are open, who wins a buyer's purchase orders (bons de commande) and at what price, how a competitor performs, or which open tenders fit your company. Every record carries the link to its official notice.
 
-Free, no account, no API key, read only. The data is in French; amounts are in Moroccan dirhams (MAD).
+Free, read only, and authenticated with a personal API key. The data is in French; amounts are in Moroccan dirhams (MAD).
 
-- **Endpoint:** `https://marchesdumaroc.com/mcp` (Streamable HTTP, no authentication)
+- **Endpoint:** `https://marchesdumaroc.com/mcp` (Streamable HTTP, bearer API key)
 - **Registry:** `com.marchesdumaroc/mcp` in the [official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=marchesdumaroc)
 - **Website:** https://marchesdumaroc.com/mcp
 
@@ -31,112 +29,11 @@ This repository holds the client packaging: the Claude Code plugin, configs for 
 
 ## Install
 
-Every client points at the same URL, `https://marchesdumaroc.com/mcp`. Pick yours.
+1. Sign in and [create your personal MCP key](https://marchesdumaroc.com/cle-mcp). Copy it when it appears.
+2. Set the server URL to `https://marchesdumaroc.com/mcp` in a client that supports HTTP request headers.
+3. Set the `Authorization` header to `Bearer YOUR_KEY`. Store the key privately. Rotating or revoking it disables the old key immediately.
 
-### Claude Code (plugin: server and skill)
-
-```
-/plugin marketplace add walidboulanouar/marches-du-maroc-mcp
-/plugin install marches-du-maroc@marches-du-maroc
-```
-
-From a shell: `claude plugin marketplace add walidboulanouar/marches-du-maroc-mcp` then `claude plugin install marches-du-maroc@marches-du-maroc`. The plugin adds the MCP server and the `marches-du-maroc` skill, which tells Claude when to use it and how to chain the tools.
-
-Server only: `claude mcp add --transport http marches-du-maroc https://marchesdumaroc.com/mcp`
-
-### Claude Desktop and claude.ai
-
-Settings, Connectors, Add custom connector, URL `https://marchesdumaroc.com/mcp`, no authentication.
-
-### ChatGPT
-
-Settings, Apps and connectors, turn on developer mode, Create: name `Marchés du Maroc`, URL `https://marchesdumaroc.com/mcp`, authentication none. Your workspace policy decides whether custom servers are allowed.
-
-### Cursor
-
-Press **Add to Cursor** above, or add to `~/.cursor/mcp.json` ([clients/cursor/mcp.json](clients/cursor/mcp.json)):
-
-```json
-{ "mcpServers": { "marches-du-maroc": { "url": "https://marchesdumaroc.com/mcp" } } }
-```
-
-### VS Code (Copilot)
-
-Press **Install in VS Code** above, or run:
-
-```
-code --add-mcp '{"name":"marches-du-maroc","type":"http","url":"https://marchesdumaroc.com/mcp"}'
-```
-
-Or for one workspace, `.vscode/mcp.json` ([this repo has one](.vscode/mcp.json)):
-
-```json
-{ "servers": { "marches-du-maroc": { "type": "http", "url": "https://marchesdumaroc.com/mcp" } } }
-```
-
-### Windsurf
-
-`~/.codeium/windsurf/mcp_config.json` ([clients/windsurf/mcp_config.json](clients/windsurf/mcp_config.json)):
-
-```json
-{ "mcpServers": { "marches-du-maroc": { "serverUrl": "https://marchesdumaroc.com/mcp" } } }
-```
-
-### Cline
-
-MCP Servers, Configure, `cline_mcp_settings.json` ([clients/cline/cline_mcp_settings.json](clients/cline/cline_mcp_settings.json)):
-
-```json
-{ "mcpServers": { "marches-du-maroc": { "type": "streamableHttp", "url": "https://marchesdumaroc.com/mcp", "disabled": false } } }
-```
-
-### Zed
-
-`settings.json` ([clients/zed/settings.json](clients/zed/settings.json)):
-
-```json
-{ "context_servers": { "marches-du-maroc": { "url": "https://marchesdumaroc.com/mcp" } } }
-```
-
-### Continue
-
-Save [clients/continue/marches-du-maroc.yaml](clients/continue/marches-du-maroc.yaml) as `.continue/mcpServers/marches-du-maroc.yaml`.
-
-### Goose
-
-Open this link to add the extension:
-
-```
-goose://extension?url=https%3A%2F%2Fmarchesdumaroc.com%2Fmcp&type=streamable_http&id=marches-du-maroc&name=marches-du-maroc&description=Moroccan+public+procurement
-```
-
-Or see [clients/goose/config.yaml](clients/goose/config.yaml).
-
-### Codex CLI
-
-```
-codex mcp add marches-du-maroc --url https://marchesdumaroc.com/mcp
-```
-
-Or in `~/.codex/config.toml` ([clients/codex/config.toml](clients/codex/config.toml)). Codex asks before each tool unless `default_tools_approval_mode = "approve"` is set for the server; every tool here is read only.
-
-### Gemini CLI
-
-As an extension (server plus context file):
-
-```
-gemini extensions install https://github.com/walidboulanouar/marches-du-maroc-mcp
-```
-
-Or the server only: `gemini mcp add --transport http marches-du-maroc https://marchesdumaroc.com/mcp` ([clients/gemini/settings.json](clients/gemini/settings.json)).
-
-### LM Studio
-
-Open `lmstudio://add_mcp?name=marches-du-maroc&config=eyJtYXJjaGVzLWR1LW1hcm9jIjp7InVybCI6Imh0dHBzOi8vbWFyY2hlc2R1bWFyb2MuY29tL21jcCJ9fQ%3D%3D`, or add [clients/lmstudio/mcp.json](clients/lmstudio/mcp.json) under Program, Install, Edit `mcp.json`. Use a model that is good at tool calls.
-
-### Any other client
-
-Point a Streamable HTTP MCP client at `https://marchesdumaroc.com/mcp`, no headers. Agents can read [llms-install.md](llms-install.md).
+In Codex, set the environment variable `MARCHES_MCP_KEY` and use the [Codex configuration](clients/codex/config.toml). For Claude Code, set the same variable before running the [setup command](clients/claude-code.sh). Clients that only accept a URL need support for custom headers to connect.
 
 ## Tools
 
