@@ -2,10 +2,7 @@
   "mcpServers": {
     "marches-du-maroc": {
       "type": "http",
-      "url": "https://marchesdumaroc.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${MARCHES_MCP_KEY}"
-      }
+      "url": "https://marchesdumaroc.com/mcp"
     }
   }
 }

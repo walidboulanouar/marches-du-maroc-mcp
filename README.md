@@ -8,9 +8,9 @@
 
 An MCP server for the Moroccan public procurement market. Ask your AI which calls for tenders (appels d'offres) are open, who wins a buyer's purchase orders (bons de commande) and at what price, how a competitor performs, or which open tenders fit your company. Every record carries the link to its official notice.
 
-Free, read only, and authenticated with a personal API key. The data is in French; amounts are in Moroccan dirhams (MAD).
+Free, read only, and authenticated with OAuth or a personal API key. The data is in French; amounts are in Moroccan dirhams (MAD).
 
-- **Endpoint:** `https://marchesdumaroc.com/mcp` (Streamable HTTP, bearer API key)
+- **Endpoint:** `https://marchesdumaroc.com/mcp` (Streamable HTTP, OAuth or bearer API key)
 - **Registry:** `com.marchesdumaroc/mcp` in the [official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=marchesdumaroc)
 - **Website:** https://marchesdumaroc.com/mcp
 
@@ -29,11 +29,17 @@ This repository holds the client packaging: the Claude Code plugin, configs for 
 
 ## Install
 
+### Connect through your browser
+
+Add `https://marchesdumaroc.com/mcp` as a remote MCP server in a client with OAuth support. Choose OAuth or automatic authentication, open the sign-in link, and select **Autoriser la lecture**. The browser returns you to the client. The server supports dynamic client registration and authorization code with PKCE (S256). Disconnect apps from [your MCP account page](https://marchesdumaroc.com/cle-mcp).
+
+### Personal key for scripts
+
 1. Sign in and [create your personal MCP key](https://marchesdumaroc.com/cle-mcp). Copy it when it appears.
 2. Set the server URL to `https://marchesdumaroc.com/mcp` in a client that supports HTTP request headers.
 3. Set the `Authorization` header to `Bearer YOUR_KEY`. Store the key privately. Rotating or revoking it disables the old key immediately.
 
-In Codex, set the environment variable `MARCHES_MCP_KEY` and use the [Codex configuration](clients/codex/config.toml). For Claude Code, set the same variable before running the [setup command](clients/claude-code.sh). Clients that only accept a URL need support for custom headers to connect.
+In Codex, set the environment variable `MARCHES_MCP_KEY` and use the [Codex configuration](clients/codex/config.toml). For Claude Code, set the same variable before running the [setup command](clients/claude-code.sh). For clients with browser-based OAuth, use the flow above.
 
 ## Tools
 
@@ -67,7 +73,7 @@ All 14 tools are read only.
 
 ## En français
 
-Marchés du Maroc est un serveur MCP gratuit pour les marchés publics marocains : avis d'appel d'offres ouverts et passés, bons de commande, acheteurs publics, entreprises attributaires, prix et dossiers de consultation. Branchez-le à Claude, ChatGPT, Cursor ou à votre propre agent avec l'adresse `https://marchesdumaroc.com/mcp` : pas de compte, pas de clé, lecture seule.
+Marchés du Maroc est un serveur MCP gratuit pour les marchés publics marocains : avis d'appel d'offres ouverts et passés, bons de commande, acheteurs publics, entreprises attributaires, prix et dossiers de consultation. Branchez-le à Claude, ChatGPT, Cursor ou à votre propre agent avec l'adresse `https://marchesdumaroc.com/mcp` : connectez votre compte avec OAuth pour autoriser la lecture.
 
 Site indépendant, non officiel. Les données viennent du Portail marocain des marchés publics et sont rafraîchies toutes les deux heures. Seul l'avis officiel publié sur marchespublics.gov.ma fait foi. Chaque résultat renvoie le lien vers l'avis officiel.
 
