@@ -1,0 +1,8 @@
+# Add under the extensions: key of ~/.config/goose/config.yaml
+extensions:
+  marches-du-maroc:
+    enabled: true
+    name: marches-du-maroc
+    type: streamable_http
+    uri: https://marchesdumaroc.com/mcp
+    timeout: 300

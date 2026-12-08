@@ -1,0 +1,5 @@
+# ~/.codex/config.toml (or run: codex mcp add marches-du-maroc --url https://marchesdumaroc.com/mcp)
+[mcp_servers.marches-du-maroc]
+url = "https://marchesdumaroc.com/mcp"
+# optional: run the tools without asking each time (they are all read only)
+# default_tools_approval_mode = "approve"

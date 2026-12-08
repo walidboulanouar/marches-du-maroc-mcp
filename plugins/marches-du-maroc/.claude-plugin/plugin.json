@@ -1,0 +1,21 @@
+{
+  "name": "marches-du-maroc",
+  "version": "1.0.0",
+  "description": "Search Moroccan public tenders, profile buyers and winning companies, and benchmark prices, from Marchés du Maroc.",
+  "author": {
+    "name": "AY Automate",
+    "email": "walid@ayautomate.com",
+    "url": "https://marchesdumaroc.com"
+  },
+  "homepage": "https://marchesdumaroc.com/mcp",
+  "repository": "https://github.com/walidboulanouar/marches-du-maroc-mcp",
+  "license": "MIT",
+  "keywords": [
+    "morocco",
+    "maroc",
+    "public procurement",
+    "tenders",
+    "appels d'offres",
+    "mcp"
+  ]
+}

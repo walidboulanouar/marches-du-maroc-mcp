@@ -1,0 +1,7 @@
+name: marches-du-maroc
+version: 1.0.0
+schema: v1
+mcpServers:
+  - name: marches-du-maroc
+    type: streamable-http
+    url: https://marchesdumaroc.com/mcp

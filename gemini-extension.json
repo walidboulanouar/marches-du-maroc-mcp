@@ -1,0 +1,12 @@
+{
+  "name": "marches-du-maroc",
+  "version": "1.0.0",
+  "description": "Moroccan public procurement for your AI: tenders, buyers, winners and prices.",
+  "mcpServers": {
+    "marches-du-maroc": {
+      "url": "https://marchesdumaroc.com/mcp",
+      "type": "http"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

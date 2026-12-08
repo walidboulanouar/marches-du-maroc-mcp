@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "marches-du-maroc": {
+      "type": "http",
+      "url": "https://marchesdumaroc.com/mcp"
+    }
+  }
+}

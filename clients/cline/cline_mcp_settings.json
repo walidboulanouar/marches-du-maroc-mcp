@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "marches-du-maroc": {
+      "type": "streamableHttp",
+      "url": "https://marchesdumaroc.com/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

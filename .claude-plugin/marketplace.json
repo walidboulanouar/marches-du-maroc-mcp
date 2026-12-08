@@ -1,0 +1,25 @@
+{
+  "name": "marches-du-maroc",
+  "description": "Marchés du Maroc for Claude Code: the MCP server and the skill for Moroccan public tenders, buyers, winners and prices.",
+  "owner": {
+    "name": "AY Automate",
+    "email": "walid@ayautomate.com"
+  },
+  "plugins": [
+    {
+      "name": "marches-du-maroc",
+      "source": "./plugins/marches-du-maroc",
+      "description": "Search Moroccan public tenders, profile buyers and winning companies, and benchmark prices.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "morocco",
+        "maroc",
+        "public procurement",
+        "tenders",
+        "appels d'offres",
+        "mcp"
+      ]
+    }
+  ]
+}
