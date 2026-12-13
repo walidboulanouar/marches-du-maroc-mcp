@@ -1,10 +1,10 @@
 # Marchés du Maroc
 
-Marchés du Maroc (https://marchesdumaroc.com) is an independent index of Moroccan public procurement: calls for tenders (appels d'offres), purchase orders (bons de commande), buyers, winning companies and prices. Data comes from the Portail marocain des marchés publics. It is in French; amounts are in MAD. Free, no login, read only.
+Marchés du Maroc (https://marchesdumaroc.com) is an independent index of Moroccan public procurement: calls for tenders (appels d'offres), purchase orders (bons de commande), buyers, winning companies and prices. Data comes from the Portail marocain des marchés publics. It is in French; amounts are in MAD. Free and read only. Connect with OAuth (most clients do it for you) or a free personal key from marchesdumaroc.com.
 
 ## Server
 
-This connects the `marches-du-maroc` MCP server (`https://marchesdumaroc.com/mcp`, no account, no key). Use it when the person asks about Moroccan tenders, public buyers, who wins public orders, competitors in public procurement, or what to charge in a public bid.
+This connects the `marches-du-maroc` MCP server (`https://marchesdumaroc.com/mcp`, free account with OAuth or a personal key from https://marchesdumaroc.com/cle-mcp). Use it when the person asks about Moroccan tenders, public buyers, who wins public orders, competitors in public procurement, or what to charge in a public bid.
 
 ## How to chain the tools
 
