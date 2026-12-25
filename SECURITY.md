@@ -10,6 +10,6 @@ Out of scope: rate limits answering 429 (that is the design), and reports from a
 
 ## What the packaging does
 
-- Every config here points at one URL, `https://marchesdumaroc.com/mcp`, with no headers and no keys.
+- Every config here points at one URL, `https://marchesdumaroc.com/mcp`, and contains no keys. The Claude Code command and the Codex config read your personal key from `MARCHES_MCP_KEY`.
 - The Claude Code plugin adds that server and a skill (a Markdown file). It runs no code on your machine.
-- Every tool is read only. The server has no write path and no login.
+- Every tool is read only. The server has no write path and requires OAuth or a personal API key.
