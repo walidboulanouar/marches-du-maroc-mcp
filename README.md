@@ -1,6 +1,8 @@
 <p align="center"><img src="assets/logo/marches-du-maroc-128.png" width="96" height="96" alt="Marchés du Maroc logo"></p>
 
 <h1 align="center">Marchés du Maroc MCP</h1>
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-walidboulanouar-marches-du-maroc-mcp-a63d0241/badge.svg)](https://www.tensorblock.co/mcp/servers/github-walidboulanouar-marches-du-maroc-mcp-a63d0241)
+
 
 <p align="center">Moroccan public procurement for your AI: tenders, buyers, winners and prices.</p>
 
